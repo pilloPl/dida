@@ -163,82 +163,6 @@ class SystemWyjazdów {
     }
 }
 
-class Main {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        SystemWyjazdów system = new SystemWyjazdów();
-
-        while (true) {
-            System.out.println("\nWybierz opcję:");
-            System.out.println("1 - Dodaj użytkownika");
-            System.out.println("2 - Stwórz wyjazd");
-            System.out.println("3 - Zapisz użytkownika na wyjazd");
-            System.out.println("4 - Wyświetl wyjazdy");
-            System.out.println("0 - Zakończ program");
-
-            String opcja = scanner.nextLine();
-
-            switch (opcja) {
-                case "1":
-                    System.out.println("Podaj nazwę użytkownika:");
-                    String nazwaUzytkownika = scanner.nextLine();
-                    Użytkownik nowyUzytkownik = system.dodajUżytkownika(nazwaUzytkownika);
-                    System.out.println("Dodano użytkownika: " + nowyUzytkownik);
-                    break;
-
-                case "2":
-                    System.out.println("Podaj nazwę wyjazdu:");
-                    String nazwaWyjazdu = scanner.nextLine();
-                    System.out.println("Podaj miasto:");
-                    String miasto = scanner.nextLine();
-                    System.out.println("Podaj kraj:");
-                    String kraj = scanner.nextLine();
-                    System.out.println("Podaj pojemność:");
-                    int pojemnosc = Integer.parseInt(scanner.nextLine());
-
-                    Wyjazd nowyWyjazd = system.stwórzWyjazd(nazwaWyjazdu, miasto, kraj, pojemnosc);
-                    System.out.println("Stworzono wyjazd: " + nowyWyjazd);
-                    break;
-
-                case "3":
-                    System.out.println("Podaj ID użytkownika:");
-                    int idUzytkownika = Integer.parseInt(scanner.nextLine());
-
-                    Użytkownik użytkownik = system.znajdzUczestnika(idUzytkownika);
-
-                    if (użytkownik == null) {
-                        System.out.println("Nie znaleziono użytkownika.");
-                        break;
-                    }
-
-                    System.out.println("Podaj nazwę wyjazdu:");
-                    String nazwaWyjazduZapis = scanner.nextLine();
-                    Wyjazd wyjazd = system.znajdzWyjazd(nazwaWyjazduZapis);
-
-                    if (wyjazd == null) {
-                        System.out.println("Nie znaleziono wyjazdu.");
-                        break;
-                    }
-
-                    system.zapiszUczestnikaNaWyjazd(użytkownik, wyjazd);
-                    break;
-
-                case "4":
-                    system.wyświetlWyjazdy();
-                    break;
-
-                case "0":
-                    System.out.println("Zakończono program.");
-                    scanner.close();
-                    return;
-
-                default:
-                    System.out.println("Nieznana opcja.");
-            }
-        }
-    }
-}
-
 @RestController
 @RequestMapping("/api")
 class WyjazdController {
@@ -326,9 +250,4 @@ class UczestnikDto {
 }
 
 
-@SpringBootApplication
-class Application {
-    public static void main(String[] args) {
-        SpringApplication.run(Application.class, args);
-    }
-}
+
