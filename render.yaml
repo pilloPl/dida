@@ -1,0 +1,30 @@
+services:
+  # Web Service - Spring Boot Application
+  - type: web
+    name: kruk-debts-app
+    env: docker
+    plan: free
+    # Render automatycznie wykryje Dockerfile
+    dockerfilePath: ./Dockerfile
+    region: frankfurt  # Możesz zmienić na: oregon, frankfurt, singapore
+
+    # Port na którym działa aplikacja
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: JAVA_OPTS
+        value: "-Xmx512m -Xms256m"
+      - key: SPRING_PROFILES_ACTIVE
+        value: production
+
+    # Healthcheck endpoint
+    healthCheckPath: /
+
+    # Auto-deploy z GitHub
+    autoDeploy: true
+
+    # Build command (opcjonalne, jeśli używasz Dockerfile)
+    # buildCommand: ./mvnw clean package -DskipTests
+
+    # Start command (opcjonalne, Docker CMD/ENTRYPOINT będzie używane)
+    # startCommand: java -jar target/*.jar

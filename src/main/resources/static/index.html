@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Wyjazdów</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        /* Animated gradient background */
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .gradient-bg {
+            background: linear-gradient(-45deg, #0f0f23, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        /* Glow effect */
+        .glow {
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.3), 0 0 40px rgba(124, 58, 237, 0.2);
+        }
+
+        .glow-hover:hover {
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.5), 0 0 60px rgba(124, 58, 237, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        /* Glass morphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f0f23;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #7c3aed, #5b21b6);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #8b5cf6, #7c3aed);
+        }
+
+        /* Particle effect */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            33% { transform: translateY(-20px) translateX(10px); }
+            66% { transform: translateY(-10px) translateX(-10px); }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Neon text */
+        .neon-text {
+            text-shadow:
+                0 0 10px rgba(139, 92, 246, 0.8),
+                0 0 20px rgba(139, 92, 246, 0.6),
+                0 0 30px rgba(139, 92, 246, 0.4),
+                0 0 40px rgba(124, 58, 237, 0.3);
+        }
+
+        /* Input focus effect */
+        .input-focus:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1), 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Button hover effect */
+        .btn-hover {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-hover::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-hover:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Fade in animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Shimmer effect */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
+            background-size: 1000px 100%;
+            animation: shimmer 3s infinite;
+        }
+
+        /* Pulse animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Table row hover effect */
+        .table-row-hover:hover {
+            background: linear-gradient(90deg, rgba(139, 92, 246, 0.1), rgba(124, 58, 237, 0.15));
+            transform: translateX(5px);
+            transition: all 0.3s ease;
+        }
+
+        /* Card border animation */
+        @keyframes border-glow {
+            0%, 100% { border-color: rgba(139, 92, 246, 0.3); }
+            50% { border-color: rgba(139, 92, 246, 0.8); }
+        }
+
+        .border-animated {
+            animation: border-glow 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+    <!-- Floating particles background -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="particle absolute w-2 h-2 bg-purple-500 rounded-full opacity-20 floating" style="top: 10%; left: 10%;"></div>
+        <div class="particle absolute w-3 h-3 bg-violet-500 rounded-full opacity-30 floating" style="top: 20%; left: 80%; animation-delay: 1s;"></div>
+        <div class="particle absolute w-2 h-2 bg-indigo-500 rounded-full opacity-25 floating" style="top: 70%; left: 20%; animation-delay: 2s;"></div>
+        <div class="particle absolute w-4 h-4 bg-purple-400 rounded-full opacity-15 floating" style="top: 50%; left: 90%; animation-delay: 1.5s;"></div>
+        <div class="particle absolute w-2 h-2 bg-violet-400 rounded-full opacity-20 floating" style="top: 80%; left: 70%; animation-delay: 0.5s;"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto relative z-10 fade-in">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center gap-3 mb-4">
+                <i class="fas fa-plane-departure text-5xl text-purple-500 pulse-slow"></i>
+                <h1 class="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-violet-400 to-indigo-400 neon-text">
+                    System Wyjazdów
+                </h1>
+                <i class="fas fa-globe-americas text-5xl text-violet-500 pulse-slow"></i>
+            </div>
+            <p class="text-gray-400 text-lg font-medium">Zarządzaj wyjazdami i uczestnikami w jednym miejscu</p>
+        </div>
+
+        <!-- Forms Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Add Participant Form -->
+            <div class="glass glow-hover rounded-2xl p-8 border-animated transition-all duration-300 hover:-translate-y-1">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-violet-600 flex items-center justify-center glow">
+                        <i class="fas fa-user-plus text-white text-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Dodaj Uczestnika</h2>
+                </div>
+
+                <div id="uczestnikMessage" class="hidden mb-4 p-4 rounded-xl"></div>
+
+                <form id="uczestnikForm" class="space-y-4">
+                    <div>
+                        <label for="uczestnikNazwa" class="block text-sm font-semibold text-gray-300 mb-2">
+                            <i class="fas fa-id-card mr-2 text-purple-400"></i>Nazwa uczestnika
+                        </label>
+                        <input
+                            type="text"
+                            id="uczestnikNazwa"
+                            required
+                            class="w-full px-4 py-3 bg-white/5 border-2 border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all duration-300 input-focus"
+                            placeholder="Wprowadź nazwę uczestnika"
+                        >
+                    </div>
+                    <button
+                        type="submit"
+                        class="w-full btn-hover bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl shadow-purple-500/50 relative overflow-hidden"
+                    >
+                        <i class="fas fa-plus mr-2"></i>Dodaj Uczestnika
+                    </button>
+                </form>
+            </div>
+
+            <!-- Create Trip Form -->
+            <div class="glass glow-hover rounded-2xl p-8 border-animated transition-all duration-300 hover:-translate-y-1">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center glow">
+                        <i class="fas fa-map-marked-alt text-white text-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Stwórz Wyjazd</h2>
+                </div>
+
+                <div id="wyjazdMessage" class="hidden mb-4 p-4 rounded-xl"></div>
+
+                <form id="wyjazdForm" class="space-y-4">
+                    <div>
+                        <label for="wyjazdNazwa" class="block text-sm font-semibold text-gray-300 mb-2">
+                            <i class="fas fa-tag mr-2 text-violet-400"></i>Nazwa wyjazdu
+                        </label>
+                        <input
+                            type="text"
+                            id="wyjazdNazwa"
+                            required
+                            class="w-full px-4 py-3 bg-white/5 border-2 border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 transition-all duration-300 input-focus"
+                            placeholder="np. Wyjazd do Paryża"
+                        >
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="wyjazdMiasto" class="block text-sm font-semibold text-gray-300 mb-2">
+                                <i class="fas fa-city mr-2 text-violet-400"></i>Miasto
+                            </label>
+                            <input
+                                type="text"
+                                id="wyjazdMiasto"
+                                required
+                                class="w-full px-4 py-3 bg-white/5 border-2 border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 transition-all duration-300 input-focus"
+                                placeholder="Miasto"
+                            >
+                        </div>
+                        <div>
+                            <label for="wyjazdKraj" class="block text-sm font-semibold text-gray-300 mb-2">
+                                <i class="fas fa-flag mr-2 text-violet-400"></i>Kraj
+                            </label>
+                            <input
+                                type="text"
+                                id="wyjazdKraj"
+                                required
+                                class="w-full px-4 py-3 bg-white/5 border-2 border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 transition-all duration-300 input-focus"
+                                placeholder="Kraj"
+                            >
+                        </div>
+                    </div>
+                    <div>
+                        <label for="wyjazdPojemnosc" class="block text-sm font-semibold text-gray-300 mb-2">
+                            <i class="fas fa-users mr-2 text-violet-400"></i>Pojemność
+                        </label>
+                        <input
+                            type="number"
+                            id="wyjazdPojemnosc"
+                            min="1"
+                            required
+                            class="w-full px-4 py-3 bg-white/5 border-2 border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 transition-all duration-300 input-focus"
+                            placeholder="Maksymalna liczba uczestników"
+                        >
+                    </div>
+                    <button
+                        type="submit"
+                        class="w-full btn-hover bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl shadow-violet-500/50 relative overflow-hidden"
+                    >
+                        <i class="fas fa-plus-circle mr-2"></i>Stwórz Wyjazd
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Register Participant Form -->
+        <div class="glass glow-hover rounded-2xl p-8 mb-8 border-animated transition-all duration-300 hover:-translate-y-1">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center glow">
+                    <i class="fas fa-user-check text-white text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white">Zapisz Uczestnika na Wyjazd</h2>
+            </div>
+
+            <div id="zapiszMessage" class="hidden mb-4 p-4 rounded-xl"></div>
+
+            <form id="zapiszForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="zapiszUczestnik" class="block text-sm font-semibold text-gray-300 mb-2">
+                        <i class="fas fa-user mr-2 text-indigo-400"></i>Wybierz uczestnika
+                    </label>
+                    <select
+                        id="zapiszUczestnik"
+                        required
+                        class="w-full px-4 py-3 bg-white/5 border-2 border-white/10 rounded-xl text-white focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300 input-focus appearance-none cursor-pointer"
+                    >
+                        <option value="" class="bg-gray-900">-- Wybierz uczestnika --</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="zapiszWyjazd" class="block text-sm font-semibold text-gray-300 mb-2">
+                        <i class="fas fa-route mr-2 text-indigo-400"></i>Wybierz wyjazd
+                    </label>
+                    <select
+                        id="zapiszWyjazd"
+                        required
+                        class="w-full px-4 py-3 bg-white/5 border-2 border-white/10 rounded-xl text-white focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300 input-focus appearance-none cursor-pointer"
+                    >
+                        <option value="" class="bg-gray-900">-- Wybierz wyjazd --</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <button
+                        type="submit"
+                        class="w-full btn-hover bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-2xl shadow-indigo-500/50 relative overflow-hidden"
+                    >
+                        <i class="fas fa-check-circle mr-2"></i>Zapisz na Wyjazd
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Tables Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Participants Table -->
+            <div class="glass glow-hover rounded-2xl p-8 border-animated transition-all duration-300">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center glow">
+                        <i class="fas fa-users text-white text-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Lista Uczestników</h2>
+                </div>
+
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gradient-to-r from-purple-600 to-pink-600">
+                                <th class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider">
+                                    <i class="fas fa-hashtag mr-2"></i>ID
+                                </th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider">
+                                    <i class="fas fa-user mr-2"></i>Nazwa
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="uczestnicyTableBody" class="divide-y divide-white/5">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Trips Table -->
+            <div class="glass glow-hover rounded-2xl p-8 border-animated transition-all duration-300">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-600 flex items-center justify-center glow">
+                        <i class="fas fa-suitcase-rolling text-white text-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white">Lista Wyjazdów</h2>
+                </div>
+
+                <div class="overflow-hidden rounded-xl border border-white/10">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gradient-to-r from-violet-600 to-cyan-600">
+                                <th class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider">
+                                    <i class="fas fa-tag mr-2"></i>Nazwa
+                                </th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider">
+                                    <i class="fas fa-city mr-2"></i>Miasto
+                                </th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider">
+                                    <i class="fas fa-flag mr-2"></i>Kraj
+                                </th>
+                                <th class="px-6 py-4 text-left text-xs font-bold text-white uppercase tracking-wider">
+                                    <i class="fas fa-users mr-2"></i>Uczestnicy
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="wyjazdyTableBody" class="divide-y divide-white/5">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-12 text-gray-500">
+            <p class="text-sm">
+                <i class="fas fa-code mr-2"></i>Powered by Modern Web Technologies
+                <i class="fas fa-heart ml-2 text-purple-500 pulse-slow"></i>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Funkcja do wyświetlania wiadomości
+        function showMessage(elementId, message, type) {
+            const messageEl = document.getElementById(elementId);
+            messageEl.textContent = message;
+
+            if (type === 'success') {
+                messageEl.className = 'block p-4 mb-4 rounded-xl bg-gradient-to-r from-green-500/20 to-emerald-500/20 border-2 border-green-500/50 text-green-300 font-semibold shadow-lg shadow-green-500/20';
+            } else {
+                messageEl.className = 'block p-4 mb-4 rounded-xl bg-gradient-to-r from-red-500/20 to-rose-500/20 border-2 border-red-500/50 text-red-300 font-semibold shadow-lg shadow-red-500/20';
+            }
+
+            setTimeout(() => {
+                messageEl.className = 'hidden';
+            }, 3000);
+        }
+
+        // Dodawanie uczestnika
+        document.getElementById('uczestnikForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nazwa = document.getElementById('uczestnikNazwa').value;
+
+            try {
+                const response = await fetch(`/api/użytkownicy?nazwa=${encodeURIComponent(nazwa)}`, {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    showMessage('uczestnikMessage', 'Uczestnik został dodany!', 'success');
+                    document.getElementById('uczestnikForm').reset();
+                    loadUczestnicy();
+                    loadUczestnicySelect();
+                } else {
+                    showMessage('uczestnikMessage', 'Błąd podczas dodawania uczestnika!', 'error');
+                }
+            } catch (error) {
+                showMessage('uczestnikMessage', 'Błąd połączenia z serwerem!', 'error');
+            }
+        });
+
+        // Tworzenie wyjazdu
+        document.getElementById('wyjazdForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nazwa = document.getElementById('wyjazdNazwa').value;
+            const miasto = document.getElementById('wyjazdMiasto').value;
+            const kraj = document.getElementById('wyjazdKraj').value;
+            const pojemnosc = document.getElementById('wyjazdPojemnosc').value;
+
+            try {
+                const response = await fetch(`/api/wyjazdy?nazwa=${encodeURIComponent(nazwa)}&miasto=${encodeURIComponent(miasto)}&kraj=${encodeURIComponent(kraj)}&pojemnosc=${pojemnosc}`, {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    showMessage('wyjazdMessage', 'Wyjazd został utworzony!', 'success');
+                    document.getElementById('wyjazdForm').reset();
+                    loadWyjazdy();
+                    loadWyjazdySelect();
+                } else {
+                    showMessage('wyjazdMessage', 'Błąd podczas tworzenia wyjazdu!', 'error');
+                }
+            } catch (error) {
+                showMessage('wyjazdMessage', 'Błąd połączenia z serwerem!', 'error');
+            }
+        });
+
+        // Zapisywanie uczestnika na wyjazd
+        document.getElementById('zapiszForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const idUczestnika = document.getElementById('zapiszUczestnik').value;
+            const nazwaWyjazdu = document.getElementById('zapiszWyjazd').value;
+
+            try {
+                const response = await fetch(`/api/zapisz?idUżytkownika=${idUczestnika}&nazwaWyjazdu=${encodeURIComponent(nazwaWyjazdu)}`, {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    const result = await response.text();
+                    showMessage('zapiszMessage', result, 'success');
+                    document.getElementById('zapiszForm').reset();
+                    loadWyjazdy();
+                } else {
+                    showMessage('zapiszMessage', 'Błąd podczas zapisywania uczestnika!', 'error');
+                }
+            } catch (error) {
+                showMessage('zapiszMessage', 'Błąd połączenia z serwerem!', 'error');
+            }
+        });
+
+        // Ładowanie listy uczestników
+        async function loadUczestnicy() {
+            try {
+                const response = await fetch('/api/wszyscy-uczestnicy');
+                const uczestnicy = await response.json();
+
+                const tbody = document.getElementById('uczestnicyTableBody');
+                tbody.innerHTML = '';
+
+                uczestnicy.forEach(uczestnik => {
+                    const row = tbody.insertRow();
+                    row.className = 'bg-white/5 table-row-hover transition-all duration-300';
+
+                    const idCell = row.insertCell(0);
+                    idCell.textContent = uczestnik.id;
+                    idCell.className = 'px-6 py-4 text-gray-300 font-medium';
+
+                    const nameCell = row.insertCell(1);
+                    nameCell.textContent = uczestnik.nazwa;
+                    nameCell.className = 'px-6 py-4 text-white font-semibold';
+                });
+
+                // Aktualizuj select dla uczestników
+                loadUczestnicySelect();
+            } catch (error) {
+                console.error('Błąd podczas ładowania uczestników:', error);
+            }
+        }
+
+        // Ładowanie uczestników do selecta
+        async function loadUczestnicySelect() {
+            try {
+                const response = await fetch('/api/wszyscy-uczestnicy');
+                const uczestnicy = await response.json();
+
+                const select = document.getElementById('zapiszUczestnik');
+                select.innerHTML = '<option value="">-- Wybierz uczestnika --</option>';
+
+                uczestnicy.forEach(uczestnik => {
+                    const option = document.createElement('option');
+                    option.value = uczestnik.id;
+                    option.textContent = `${uczestnik.id} - ${uczestnik.nazwa}`;
+                    option.className = 'bg-gray-900 text-white';
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Błąd podczas ładowania uczestników do selecta:', error);
+            }
+        }
+
+        // Ładowanie wyjazdów do selecta
+        async function loadWyjazdySelect() {
+            try {
+                const response = await fetch('/api/wszystkie-wyjazdy');
+                const wyjazdy = await response.json();
+
+                const select = document.getElementById('zapiszWyjazd');
+                select.innerHTML = '<option value="">-- Wybierz wyjazd --</option>';
+
+                wyjazdy.forEach(wyjazd => {
+                    const option = document.createElement('option');
+                    option.value = wyjazd.nazwa;
+                    option.textContent = `${wyjazd.nazwa} (${wyjazd.liczbaUczestnikow}/${wyjazd.pojemnosc})`;
+                    option.className = 'bg-gray-900 text-white';
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Błąd podczas ładowania wyjazdów do selecta:', error);
+            }
+        }
+
+        // Ładowanie listy wyjazdów
+        async function loadWyjazdy() {
+            try {
+                const response = await fetch('/api/wszystkie-wyjazdy');
+                const wyjazdy = await response.json();
+
+                const tbody = document.getElementById('wyjazdyTableBody');
+                tbody.innerHTML = '';
+
+                wyjazdy.forEach(wyjazd => {
+                    const row = tbody.insertRow();
+                    row.className = 'bg-white/5 table-row-hover transition-all duration-300';
+
+                    const nameCell = row.insertCell(0);
+                    nameCell.textContent = wyjazd.nazwa;
+                    nameCell.className = 'px-6 py-4 text-white font-semibold';
+
+                    const cityCell = row.insertCell(1);
+                    cityCell.textContent = wyjazd.miasto;
+                    cityCell.className = 'px-6 py-4 text-gray-300 font-medium';
+
+                    const countryCell = row.insertCell(2);
+                    countryCell.textContent = wyjazd.kraj;
+                    countryCell.className = 'px-6 py-4 text-gray-300 font-medium';
+
+                    const participantsCell = row.insertCell(3);
+                    participantsCell.textContent = `${wyjazd.liczbaUczestnikow}/${wyjazd.pojemnosc}`;
+                    participantsCell.className = 'px-6 py-4 text-purple-400 font-bold';
+                });
+            } catch (error) {
+                console.error('Błąd podczas ładowania wyjazdów:', error);
+            }
+        }
+
+        // Ładowanie danych przy starcie
+        loadUczestnicy();
+        loadWyjazdy();
+        loadUczestnicySelect();
+        loadWyjazdySelect();
+
+        // Odświeżanie co 5 sekund
+        setInterval(() => {
+            loadUczestnicy();
+            loadWyjazdy();
+            loadUczestnicySelect();
+            loadWyjazdySelect();
+        }, 5000);
+    </script>
+</body>
+</html>
